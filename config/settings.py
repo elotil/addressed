@@ -26,10 +26,8 @@ SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = False
 
 ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-    ".app.github.dev",
-    "addressed-production.up.railway.app"
+  "DJANGO_ALLOWED_HOSTS",
+  "localhost","127.0.0.1"
 ]
 
 
