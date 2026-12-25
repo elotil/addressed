@@ -1,10 +1,11 @@
+from django.db import transaction
 from rest_framework import serializers
 from .models import Contact, Email
 
 class EmailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Email
-        fields = ["id", "address"]
+        fields = ["address", "position"]
 
 class ContactSerializer(serializers.ModelSerializer):
     emails = EmailSerializer(many=True)
@@ -30,9 +31,10 @@ class ContactSerializer(serializers.ModelSerializer):
         instance.save()
 
         if emails_data is not None:
-            instance.emails.all().delete()
+            with transaction.atomic():
+                instance.emails.all().delete()
 
-            for email_data in emails_data:
-                Email.objects.create(contact=instance, **email_data)
+                for email_data in emails_data:
+                    Email.objects.create(contact=instance, **email_data)
 
         return instance

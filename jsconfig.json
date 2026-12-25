@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "checkJs": true
+  },
+  "include": ["contacts/static/contacts/**/*.js"],
+  "exclude": ["staticfiles/**"]
+}

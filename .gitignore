@@ -218,5 +218,10 @@ __marimo__/
 .streamlit/secrets.toml
 
 # collected static files
-static/
 staticfiles/
+
+# Docker development environment
+/Dockerfile
+/compose.yaml
+/.dockerignore
+/config/settings_docker.py

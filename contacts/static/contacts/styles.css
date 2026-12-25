@@ -1,157 +1,212 @@
+/*==============================================================
+  THEME
+  ============================================================*/
+
 :root {
-    --border-color: #ccc;
-    --muted-text: #777;
+  --border-color: #ccc;
+  --muted-text: #777;
 
-    --primary-color: #007bff;
-    --primary-light: #e6f2ff;
-    --primary-hover: #0066cc;
+  --primary-color: #007bff;
+  --primary-light: #e6f2ff;
+  --primary-hover: #0066cc;
 
-    --danger-color: red;
-    --danger-hover: #cc0000;
+  --danger-color: red;
+  --danger-hover: #cc0000;
 
-    --neutral-color: #ccc;
-    --neutral-hover: #aaa;
+  --neutral-color: #ccc;
+  --neutral-hover: #aaa;
 }
 
+/*==============================================================
+  PAGE AND PANEL LAYOUT
+  ============================================================*/
+
 body {
-    font-family: sans-serif;
-    margin: 0;
+  font-family: sans-serif;
+  margin: 0;
 }
 
 main {
-    display: flex;
-    flex-direction: column;
-    padding: 32px;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
 }
 
 #content {
-    display: flex;
-    gap: 32px;
-    align-items: flex-start;
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
 }
 
 #contacts,
 #contact-details {
-    border: 1px solid var(--border-color);
-    padding: 16px;
+  border: 1px solid var(--border-color);
+  padding: 16px;
 }
 
 #contacts {
-    width: 40%;
+  width: 40%;
 }
 
 #contact-details {
-    width: 60%;
-    display: flex;
-    flex-direction: column;
+  width: 60%;
+  display: flex;
+  flex-direction: column;
 }
+
+.button {
+  padding: 10px 18px;
+  font-size: 16px;
+  border: none;
+  border-radius: 4px;
+}
+
+.hidden-button {
+  visibility: hidden;
+}
+
+.danger-button {
+  background: var(--danger-color);
+  color: white;
+}
+
+.danger-button:hover {
+  background: var(--danger-hover);
+}
+
+.cancel-button {
+  background: var(--neutral-color);
+  color: black;
+}
+
+.cancel-button:hover {
+  background: var(--neutral-hover);
+}
+
+/*==============================================================
+  CONTACTS LIST AND CONTROLS
+  ============================================================*/
 
 #contacts-empty-message,
 #contacts-count {
-    font-size: 14px;
-    color: var(--muted-text);
-    text-align: center;
-    margin-top: 32px;
-}
-
-#contact-form:not([hidden]) {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+  font-size: 14px;
+  color: var(--muted-text);
+  text-align: center;
+  margin-top: 32px;
 }
 
 .contact {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .contact[hidden] {
-    display: none;
+  display: none;
 }
 
-.contact + .contact {
-    border-top: 1px solid var(--border-color);
+.contact+.contact {
+  border-top: 1px solid var(--border-color);
 }
 
 .contact button {
-    border: none;
-    background: none;
-    padding: 18px 8px;
-    font: inherit;
-    flex: 1;
-    text-align: left;
-    align-self: stretch;
+  border: none;
+  background: none;
+  padding: 18px 8px;
+  font: inherit;
+  flex: 1;
+  text-align: left;
+  align-self: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .contact button.selected-contact {
-    background: var(--primary-light);
+  background: var(--primary-light);
 }
 
 #contacts-header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-bottom: 16px;
 }
 
 #contact-controls {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    font-size: 12px;
-    margin-top: 12px;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 12px;
+  margin-top: 12px;
 }
 
 #search-contacts {
-    flex-basis: 100%;
-    min-width: 0;
+  flex-basis: 100%;
+  min-width: 0;
 }
 
 #sort-field,
 #sort-order {
-    font-size: 12px;
+  font-size: 12px;
 }
 
 .sort-option {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 #add-contact-button {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: none;
-    background: var(--primary-color);
-    color: white;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-bottom: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary-color);
+  color: white;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 2px;
 }
 
-.email {
-    display: flex;
-    font-size: 20px;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
+/*==============================================================
+  CONTACT FORM
+  ============================================================*/
+
+#contact-form:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
-.email input {
-    font-size: inherit;
+#contact-form>label {
+  margin-top: 24px;
 }
 
-.email-error {
-    order: 3;
-    flex-basis: 100%;
+.save-button {
+  background: var(--primary-color);
+  color: white;
+}
+
+.save-button:hover {
+  background: var(--primary-hover);
+}
+
+#form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+#save-actions {
+  display: flex;
+  gap: 8px;
 }
 
 #first-name-error,
@@ -159,159 +214,139 @@ main {
 #email-error,
 .email-error,
 #email-duplicate {
-    color: var(--danger-color);
-    font-size: 14px;
+  color: var(--danger-color);
+  font-size: 14px;
 }
 
-.button {
-    padding: 10px 18px;
-    font-size: 16px;
-    border: none;
-    border-radius: 4px;
-}
-
-.hidden-button {
-    visibility: hidden;
-}
-
-.danger-button {
-    background: var(--danger-color);
-    color: white;
-}
-
-.danger-button:hover {
-    background: var(--danger-hover);
-}
-
-.save-button {
-    background: var(--primary-color);
-    color: white;
-}
-
-.save-button:hover {
-    background: var(--primary-hover);
-}
-
-.cancel-button {
-    background: var(--neutral-color);
-    color: black;
-}
-
-.cancel-button:hover {
-    background: var(--neutral-hover);
-}
-
-.delete-email-button {
-    order: 2;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    font-size: 18px;
-    line-height: 1;
-    padding: 0;
-    visibility: hidden;
-    border: none;
-    background: var(--danger-color);
-    color: white;
-}
-
-.email:hover .delete-email-button {
-    visibility: visible;
-}
-
-#add-email-button {
-    border: none;
-    background: none;
-    color: var(--primary-color);
-    font: inherit;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 0;
-}
-
-#add-email-button span {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--primary-color);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-}
+/*==============================================================
+  NAME FIELDS
+  ============================================================*/
 
 #name-fields {
-    display: flex;
-    gap: 16px;
+  display: flex;
+  gap: 16px;
 }
 
 .name-field {
-    flex: 1;
+  flex: 1;
 }
 
 .name-field label,
-#contact-form > label {
-    display: block;
-    color: var(--muted-text);
-    font-size: 14px;
+#contact-form>label {
+  display: block;
+  color: var(--muted-text);
+  font-size: 14px;
 }
 
 .name-field input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px;
-    font-size: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 24px;
+}
+
+/*==============================================================
+  EMAIL FIELDS
+  ============================================================*/
+
+.email {
+  display: flex;
+  font-size: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.email input {
+  font-size: inherit;
+}
+
+.email-error {
+  order: 3;
+  flex-basis: 100%;
+}
+
+.delete-email-button {
+  order: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0;
+  visibility: hidden;
+  border: none;
+  background: var(--danger-color);
+  color: white;
+}
+
+.email:hover .delete-email-button {
+  visibility: visible;
+}
+
+#add-email-button {
+  border: none;
+  background: none;
+  color: var(--primary-color);
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+#add-email-button span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 #email-fields {
-    margin-top: 16px;
+  margin-top: 16px;
 }
 
-#email-fields + #add-email-button {
-    margin-top: 8px;
-}
-
-#contact-form > label {
-    margin-top: 24px;
+#email-fields+#add-email-button {
+  margin-top: 8px;
 }
 
 .saved-email {
-    border: 1px solid transparent;
-    background: none;
-    outline: none;
+  border: 1px solid transparent;
+  background: none;
+  outline: none;
 }
 
 .saved-email:focus {
-    border-color: var(--border-color);
-    background: white;
-    outline: auto;
+  border-color: var(--border-color);
+  background: white;
+  outline: auto;
 }
 
-#form-actions {
-    display: flex;
-    justify-content: space-between;
-    margin-top: auto;
-    padding-top: 32px;
-}
-
-#save-actions {
-    display: flex;
-    gap: 8px;
-}
+/*==============================================================
+  DIALOGS
+  ============================================================*/
 
 #delete-dialog,
 #discard-dialog {
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
 }
 
 #delete-dialog::backdrop,
 #discard-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.4);
 }
+
+/*==============================================================
+  RESPONSIVE LAYOUT
+  ============================================================*/
 
 @media (max-width: 768px) {
   #content {
