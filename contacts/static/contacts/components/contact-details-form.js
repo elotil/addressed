@@ -2,8 +2,7 @@ import { fetchEditContact, fetchDeleteContact } from "../services/api.js";
 /** @import {Contact, ContactError} from "../types/contact.js" */
 import { isContact } from "../types/contact.js";
 import { requiredId } from "../util/dom.js";
-import { removeFromContactList } from "./contact-list.js";
-import { setSelected } from "./contact-list.js";
+import * as ContactList from "./contact-list.js";
 
 const contactForm = requiredId("contact-form", HTMLFormElement);
 
@@ -60,7 +59,7 @@ export function initializeContactDetailsForm() {
     if (unsavedChanges) {
       setCurrentContact(currentContact);
     } else {
-      setSelected(null, false);
+      ContactList.setSelected(null, false);
     }
   });
   deleteContactButton.addEventListener("click", () => {
@@ -114,7 +113,9 @@ function submitContactForm() {
 
   fetchEditContact(currentContact?.id, contact).then((contact) => {
     setUnsavedChanges(false);
-    setCurrentContact(contact);
+    ContactList.displayContact(contact);
+    ContactList.sortContactsList();
+    ContactList.setSelected(contact);
   }, displayContactErrors);
 }
 
@@ -238,8 +239,8 @@ function deleteContact() {
     if (!response.ok) {
       throw new Error(`Could not delete contact with id ${id}.`);
     }
-    removeFromContactList(id);
-    setCurrentContact(null);
+    ContactList.removeContact(id);
+    ContactList.setSelected(null, false);
     deleteDialog.close();
   });
 }

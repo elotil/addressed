@@ -71,7 +71,7 @@ function displayContactList(contacts) {
 /**
  * @param {number} id
  */
-export function removeFromContactList(id) {
+export function removeContact(id) {
   const listItem = contactContainer.querySelector(`[data-contact-id="${id}"]`);
   if (!listItem) return;
   listItem.remove();
@@ -98,10 +98,12 @@ function updateCountMessage(shown, total) {
  * 
  * @param {Contact} contact the contact to display
  */
-function displayContact(contact) {
+export function displayContact(contact) {
+  console.log(`Displaying contact with id ${contact.id} (${contact.first_name} ${contact.last_name})`);
   /** @type HTMLElement|null */
   let contactElement = contactContainer.querySelector(`[data-contact-id="${contact.id}"]`);
   if (!contactElement) {
+    console.log(`Adding contact ${contact.first_name} ${contact.last_name} to list.`);
     contactElement = document.createElement("div");
     contactElement.classList.add("contact");
     contactElement.dataset.contactId = String(contact.id);
@@ -145,7 +147,7 @@ function searchContactsList() {
 /**
  * Sorts the contact list based on the selected field and order.
  */
-function sortContactsList() {
+export function sortContactsList() {
   const contacts = [...contactContainer.querySelectorAll(".contact")];
   const field = sortField.value;
   const order = sortOrder.value;
